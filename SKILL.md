@@ -1,11 +1,26 @@
 ---
 name: ux-journey
 description: Maps, designs, and reviews end-to-end user journeys, user flows, and service blueprints for any product or service, including web, mobile, desktop, API and developer tools, physical, and omnichannel experiences. Use when planning features or onboarding, designing or critiquing multi-step flows, diagnosing friction or drop-off, defining personas, touchpoints, and emotional curves, comparing current-state and future-state experiences, or turning UX insights into screens, states, acceptance criteria, and metrics. Not for single-screen visual changes, styling, or visual design critique that doesn't change what users do or understand.
+license: MIT
+argument-hint: "[gut-check | audit | feature | blueprint | ax-map] [target]"
+metadata:
+  author: rafael-fu2025
+  version: "2.0.0"
 ---
 
 # UX Journey Mapping & Experience Design
 
-Use this skill whenever the work is about how people move through an experience over time, not just how one screen looks. It applies to any domain: consumer or B2B, digital or physical, self-serve or staff-assisted. Keep it light for small visual tweaks that don't change what users do, know, or feel.
+Use this skill whenever the work is about how people (or AI agents) move through an experience over time, not just how one screen looks. It applies to any domain: consumer or B2B, digital or physical, self-serve or staff-assisted. Keep it light for small visual tweaks that don't change what users do, know, or feel.
+
+## Mode Routing
+
+If the user specifies a mode (or their request clearly fits one), lock into that depth immediately:
+
+- **`gut-check`**: Prose only, up to 5 journey risks with a fix for each. No table, no intake questions.
+- **`audit`**: Current-state map, key findings, ranked issue log, and validation plan (`references/worked-example.md`).
+- **`feature`**: Build-ready spec with Mermaid flow, state coverage, Gherkin acceptance criteria, microcopy, and PII-free analytics (`references/feature-design-example.md`).
+- **`blueprint`**: Frontstage, backstage, support processes, failure/wait points, and SLAs (`references/service-blueprint.md`).
+- **`ax-map`**: Agent Experience (AX) journey where an AI agent is the primary actor—covering tool discovery, auth, error messages, and retry/recovery loops.
 
 ## Core Rules
 
@@ -13,13 +28,13 @@ Use this skill whenever the work is about how people move through an experience 
 2. **Never map only the happy path.** Cover first-time and returning use, empty states, slow responses, errors, interruptions, and users who give up or leave.
 3. **Separate evidence from assumptions.** Tag every claim with its source (Step 2). Never present made-up quotes, statistics, or findings as research.
 4. **Keep everything traceable.** Every pain point has a stage, a cause, and a source tag. Every opportunity names the pain points it fixes and the metric that would prove it worked.
-5. **Use structured output.** Present journeys as a table or a stage-by-stage breakdown covering Stage, User Actions, Touchpoints, Thoughts, Emotions, Pain Points, and UX/Technical Opportunities.
+5. **Use structured output.** Present journeys as a table, a stage-by-stage breakdown, or an interactive HTML deliverable (Section 5) covering Stage, User Actions, Touchpoints, Thoughts, Emotions, Pain Points, and UX/Technical Opportunities.
 6. **Bridge UX to implementation.** When the work will be built, turn the journey into flows, states, requirements, acceptance criteria, and analytics events.
 7. **Insight over coverage.** Stop once the question is answered.
    - For a quick question, answer in prose with at most 5 risks, and skip the journey table.
    - For larger deliverables, put the 3–5 findings that would change a decision before the map, and use the map to support them.
    - Write "Nothing notable" in a lane instead of padding it. A few well-supported pain points beat a full grid of generic ones.
-   - Add blueprints, diagrams, or Gherkin only when the request needs them. Section 6 sets the depth for each type of request.
+   - Add blueprints, diagrams, or Gherkin only when the request needs them. Section 5 sets the depth for each type of request.
 8. **Protect sensitive data.** Journey documents get shared widely.
    - Use synthetic or composite personas. Never include a real person's name, contact details, or record IDs, or any quote that could identify someone.
    - Keep health, financial, legal, counseling, and children's details to the minimum a design decision needs. Paraphrase instead of pasting from tickets, transcripts, or records.
@@ -94,6 +109,7 @@ For full deliverables, if a missing answer would really change the result, ask u
   - `[Data]`: quantitative sources such as analytics, funnels, and logs
   - `[Product]`: seen directly in the live product or its code
   - `[Assumption]`: inferred, and needs checking
+- **Row-level persona grounding:** When raw interview, survey, or ticket rows are supplied, cite the supporting row/participant IDs for each persona attribute—or mark missing attributes `"no evidence"` instead of blending guesses with data.
 - If there's no evidence, still produce the map, tag claims `[Assumption]`, and suggest how to test the riskiest ones (Step 9).
 - When sources contain personal data, extract patterns and leave people out (Core Rule 8).
 
@@ -107,6 +123,7 @@ Base 4–8 stages on the actor's goal and behavior. Adapt these starting models 
 | E-commerce | Need → Search/browse → Compare → Cart → Checkout → Delivery → Use → Return/support → Repurchase |
 | B2B SaaS | Problem recognized → Research → Trial/demo → Setup and integration → Team rollout → Ongoing use → Renewal/expansion |
 | Developer tool / API | Discover → Read docs → Get credentials → First successful call → Integrate → Debug → Ship → Maintain/upgrade |
+| Agent Experience (AX / MCP / CLI) | Discover tool → Authenticate/configure → First tool call → Parse response → Handle error/rate limit → Recover or escalate |
 | Service / booking | Need → Find provider → Book → Prepare → Attend/receive → Follow up → Pay/review |
 | Support / recovery | Problem occurs → Self-diagnose → Seek help → Contact support → Resolution → Follow-up |
 | Internal tool / workflow | Task assigned → Gather inputs → Execute → Review/approve → Hand off → Report/audit |
@@ -217,6 +234,16 @@ Use Google's HEART framework (Happiness, Engagement, Adoption, Retention, Task s
 ## 5. Output Standards
 
 Before producing a full deliverable, read `references/worked-example.md` (for audits/current-state maps) or `references/feature-design-example.md` (for feature/module build specs). Copy their shape and restraint, not their domain, length, or numbers.
+
+### Optional Interactive HTML Deliverable
+
+When the user asks for a shareable or interactive HTML journey map, write the journey JSON and run `scripts/build_html.py` against `assets/journey-template.html`:
+
+```sh
+python3 scripts/build_html.py --input journey.json --output journey-map.html
+```
+
+The script validates schema fields and evidence-gating (rejecting severity 3–4 issues without `[Research]`, `[Data]`, or `[Product]`) before rendering a standalone HTML file with an SVG emotion curve and local annotation export/import.
 
 ### Match Depth to the Request
 
