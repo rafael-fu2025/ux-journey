@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Journey Map</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --sev-4: #dc2626;
+      --sev-3: #ea580c;
+      --sev-2: #ca8a04;
+      --sev-1: #64748b;
+      --good: #16a34a;
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    aside h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .nav-list { list-style: none; padding: 0; margin: 0 0 24px; }
+    .nav-list a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .nav-list a:hover { background: var(--surface-muted); }
+    .toolbar { display: flex; flex-direction: column; gap: 8px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { padding: 28px 32px 64px; max-width: 1400px; }
+    header.page-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    header.page-header h1 { margin: 0; font-size: 26px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
+    .actor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 14px;
+    }
+    .actor-grid dt { font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+    .actor-grid dd { margin: 2px 0 0; }
+    .findings-list { margin: 0; padding-left: 20px; }
+    .findings-list li { margin-bottom: 8px; font-size: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      min-width: 150px;
+    }
+    th {
+      background: var(--surface-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+    .sev-4 { color: var(--sev-4); font-weight: 700; }
+    .sev-3 { color: var(--sev-3); font-weight: 700; }
+    .sev-2 { color: var(--sev-2); font-weight: 700; }
+    .sev-1 { color: var(--sev-1); font-weight: 600; }
+    .curve-wrap svg { width: 100%; max-height: 220px; display: block; }
+    textarea.note-box {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h2>Navigation</h2>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#findings">Key Findings</a></li>
+        <li><a href="#curve">Emotional Curve</a></li>
+        <li><a href="#journey">Journey Map</a></li>
+        <li><a href="#issues">Pain Points &amp; Opportunities</a></li>
+      </ul>
+      <h2>Annotations</h2>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="export-btn" type="button">Export Notes (JSON)</button>
+        <label class="btn" for="import-input">Import Notes (JSON)</label>
+        <input id="import-input" type="file" accept="application/json" hidden />
+        <button class="btn" id="clear-btn" type="button">Clear Local Notes</button>
+      </div>
+      <p class="muted" id="save-status" style="margin-top:10px;">Notes autosave locally.</p>
+    </aside>
+
+    <main>
+      <header class="page-header">
+        <div>
+          <h1 id="page-title">UX Journey Map</h1>
+          <p class="muted" id="distribution-label"></p>
+        </div>
+        <span class="badge" id="journey-type"></span>
+      </header>
+
+      <section class="card" id="summary">
+        <h2>Summary &amp; Actor</h2>
+        <dl class="actor-grid" id="actor-grid"></dl>
+      </section>
+
+      <section class="card" id="findings">
+        <h2>Key Findings</h2>
+        <ol class="findings-list" id="findings-list"></ol>
+      </section>
+
+      <section class="card" id="curve">
+        <h2>Emotional Curve (1–5)</h2>
+        <div class="curve-wrap" id="curve-wrap"></div>
+      </section>
+
+      <section class="card" id="journey">
+        <h2>Journey Map</h2>
+        <div class="table-wrap">
+          <table id="journey-table"></table>
+        </div>
+      </section>
+
+      <section class="card" id="issues">
+        <h2>Pain Point &amp; Opportunity Log</h2>
+        <div class="table-wrap">
+          <table id="issues-table"></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="application/json" id="journey-data">
+    {}
+  </script>
+
+  <script>
+    (function () {
+      const raw = document.getElementById("journey-data").textContent.trim();
+      const data = raw ? JSON.parse(raw) : {};
+      const storageKey = "ux-journey-notes:" + (data.title || "default");
+
+      const loadNotes = () => {
+        try { return JSON.parse(localStorage.getItem(storageKey) || "{}"); }
+        catch { return {}; }
+      };
+      let notes = loadNotes();
+      const saveNotes = () => {
+        localStorage.setItem(storageKey, JSON.stringify(notes));
+        document.getElementById("save-status").textContent = "Saved " + new Date().toLocaleTimeString();
+      };
+
+      const esc = (s) => String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      document.getElementById("page-title").textContent = data.title || "UX Journey Map";
+      document.title = data.title || "UX Journey Map";
+      document.getElementById("journey-type").textContent = data.journey_type || "Journey";
+      document.getElementById("distribution-label").textContent = data.distribution_label || "";
+
+      const actor = data.actor || {};
+      const actorItems = [
+        ["Actor", actor.name ? actor.name + " — " + (actor.context || "") : ""],
+        ["Job Story", data.job_story || ""],
+        ["Trigger", data.trigger || ""],
+        ["Boundaries", data.boundaries || ""],
+        ["Success", data.success || ""],
+        ["Evidence", data.evidence || ""]
+      ];
+      document.getElementById("actor-grid").innerHTML = actorItems
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+        .join("");
+
+      const findings = data.key_findings || [];
+      document.getElementById("findings-list").innerHTML = findings.length
+        ? findings.map((f) => `<li><strong>${esc(f.title)}</strong> — ${esc(f.detail)} <span class="tag">${esc(f.source || "Assumption")}</span> <span class="sev-${Number(f.severity || 0)}">Sev ${esc(f.severity ?? 0)}</span></li>`).join("")
+        : "<li class='muted'>No key findings recorded.</li>";
+
+      const stages = data.stages || [];
+      // Render SVG emotion curve
+      const curveWrap = document.getElementById("curve-wrap");
+      if (stages.length >= 2) {
+        const w = 800, h = 180, padX = 50, padY = 24;
+        const stepX = (w - padX * 2) / (stages.length - 1);
+        const yFor = (score) => h - padY - ((Math.max(1, Math.min(5, score)) - 1) / 4) * (h - padY * 2);
+        const pts = stages.map((st, i) => [padX + i * stepX, yFor(st.emotion_score || 3), st]);
+        const path = pts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+        const grid = [1, 2, 3, 4, 5].map((s) => {
+          const y = yFor(s).toFixed(1);
+          return `<line x1="${padX}" y1="${y}" x2="${w - padX}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+                  <text x="16" y="${Number(y) + 4}" font-size="11" fill="#64748b">${s}</text>`;
+        }).join("");
+        const dots = pts.map(([x, y, st]) =>
+          `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#2563eb" />
+           <text x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-size="11" fill="#0f172a">${esc(st.name)}</text>`
+        ).join("");
+        curveWrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Emotional curve">${grid}<path d="${path}" fill="none" stroke="#2563eb" stroke-width="2.5" />${dots}</svg>`;
+      } else {
+        curveWrap.innerHTML = "<p class='muted'>At least two stages are required to plot the emotional curve.</p>";
+      }
+
+      // Render Journey Map table
+      const hasBlueprint = stages.some((s) => s.frontstage || s.backstage || s.support_processes);
+      const cols = [
+        "Stage", "Actions", "Touchpoints", "Thoughts", "Emotion (1–5)", "Pain Points", "Opportunities"
+      ];
+      if (hasBlueprint) cols.push("Frontstage", "Backstage", "Support Processes");
+      cols.push("Reviewer Notes");
+
+      const thead = "<thead><tr>" + cols.map((c) => `<th>${esc(c)}</th>`).join("") + "</tr></thead>";
+      const tbody = "<tbody>" + stages.map((st, idx) => {
+        const key = "stage-" + idx;
+        const cells = [
+          `<strong>${esc(st.name)}</strong>`,
+          esc(st.actions || "Nothing notable"),
+          esc(st.touchpoints || "Nothing notable"),
+          esc(st.thoughts || "Nothing notable"),
+          `${esc(st.emotion_score ?? 3)}: ${esc(st.emotion_reason || "")}`,
+          esc(st.pain_points || "Nothing notable"),
+          esc(st.opportunities || "Nothing notable")
+        ];
+        if (hasBlueprint) {
+          cells.push(esc(st.frontstage || "—"), esc(st.backstage || "—"), esc(st.support_processes || "—"));
+        }
+        cells.push(`<textarea class="note-box" data-note-key="${esc(key)}" placeholder="Add annotation...">${esc(notes[key] || "")}</textarea>`);
+        return "<tr>" + cells.map((c) => `<td>${c}</td>`).join("") + "</tr>";
+      }).join("") + "</tbody>";
+      document.getElementById("journey-table").innerHTML = thead + tbody;
+
+      document.querySelectorAll("textarea.note-box").forEach((el) => {
+        el.addEventListener("input", () => {
+          notes[el.dataset.noteKey] = el.value;
+          saveNotes();
+        });
+      });
+
+      // Render Pain Point & Opportunity Log
+      const issues = data.issues || [];
+      const iHead = "<thead><tr><th>ID</th><th>Stage</th><th>Pain Point</th><th>Severity</th><th>Source</th><th>Opportunity</th><th>Impact / Effort</th><th>Success Metric</th></tr></thead>";
+      const iBody = "<tbody>" + (issues.length ? issues.map((it) => `<tr>
+        <td><strong>${esc(it.id)}</strong></td>
+        <td>${esc(it.stage)}</td>
+        <td>${esc(it.pain_point)}</td>
+        <td class="sev-${Number(it.severity || 0)}">${esc(it.severity)}</td>
+        <td><span class="tag">${esc(it.source)}</span></td>
+        <td>${esc(it.opportunity)}</td>
+        <td>${esc(it.impact || "—")} / ${esc(it.effort || "—")}</td>
+        <td>${esc(it.metric || "—")}</td>
+      </tr>`).join("") : "<tr><td colspan='8' class='muted'>No ranked issues recorded.</td></tr>") + "</tbody>";
+      document.getElementById("issues-table").innerHTML = iHead + iBody;
+
+      // Export / Import / Clear
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "journey-notes.json";
+        a.click();
+      });
+      document.getElementById("import-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            notes = JSON.parse(String(reader.result));
+            saveNotes();
+            document.querySelectorAll("textarea.note-box").forEach((el) => {
+              el.value = notes[el.dataset.noteKey] || "";
+            });
+          } catch {
+            alert("Invalid JSON file.");
+          }
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        notes = {};
+        saveNotes();
+        document.querySelectorAll("textarea.note-box").forEach((el) => { el.value = ""; });
+      });
+    })();
+  </script>
+</body>
+</html>

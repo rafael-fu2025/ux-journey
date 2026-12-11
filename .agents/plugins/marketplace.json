@@ -1,0 +1,16 @@
+{
+  "name": "ux-journey",
+  "version": "2.0.0",
+  "description": "End-to-end user journey mapping, experience audits, service blueprints, and build-ready UX specs.",
+  "license": "MIT",
+  "author": {
+    "name": "rafael-fu2025",
+    "url": "https://github.com/rafael-fu2025/ux-journey"
+  },
+  "skills": [
+    {
+      "name": "ux-journey",
+      "path": "."
+    }
+  ]
+}
