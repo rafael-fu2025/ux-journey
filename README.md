@@ -52,11 +52,14 @@ A quick question gets prose — up to five risks, each with a fix, and no table.
 
 ```text
 ux-journey/
-├── SKILL.md                    the skill itself
+├── SKILL.md                            the core skill instructions
 ├── references/
-│   └── worked-example.md       a complete fictional deliverable to copy the shape of
+│   ├── checklists.md                   unhappy-path, WCAG 2.2 AA, and heuristic review checklists
+│   ├── service-blueprint.md            below-the-line layers, failure/wait points, and template
+│   ├── worked-example.md               complete fictional audit deliverable
+│   └── feature-design-example.md       compact fictional feature-design spec
 └── examples/
-    └── prompts.md              prompt templates
+    └── prompts.md                      prompt templates
 ```
 
 `SKILL.md` is organised as:
@@ -66,13 +69,10 @@ ux-journey/
 | Core Rules | The eight rules everything else follows from |
 | 1. Knowledge base | Anatomy of a journey, artifact distinctions, journey types |
 | 2. Execution workflow | Nine steps, from framing scope to validation |
-| 3. Unhappy-path checklist | Edge cases by category |
-| 4. Emotional curve | The 1–5 scale and how to use it |
-| 5. Accessibility | WCAG 2.2 AA checks at every stage |
-| 6. Service blueprint | Below-the-line layers, failure and wait points |
-| 7. Metrics | Behavioural and attitudinal measures, HEART |
-| 8. Output standards | Depth by request type, deliverable structure, templates |
-| 9–11 | Reviewing an existing experience, anti-patterns, quality checklist |
+| 3. Emotional curve | The 1–5 scale and how to use it |
+| 4. Metrics | Behavioural and attitudinal measures, HEART |
+| 5. Output standards | Depth by request type, deliverable structure, templates |
+| 6–7 | Anti-patterns and pre-delivery quality checklist |
 
 ## How a run works
 
@@ -80,17 +80,17 @@ ux-journey/
 2. **Ground it in evidence** — tag every claim; say what's missing instead of inventing it.
 3. **Define the stages** — 4–8, named from the user's point of view, not the org chart or the funnel.
 4. **Fill the lanes** — actions, touchpoints, thoughts, emotion, pain points, opportunities.
-5. **Stress-test** — walk the unhappy-path checklist.
+5. **Stress-test** — walk the unhappy-path and accessibility checklists (`references/checklists.md`).
 6. **Find the moments that matter** — first value, first failure, peak-end, trust, intentional friction.
 7. **Prioritize** — severity with evidence, impact against effort, one metric per opportunity.
-8. **Bridge to implementation** — flows, state coverage, acceptance criteria, instrumentation.
+8. **Bridge to implementation** — flows, state coverage, acceptance criteria, microcopy, instrumentation.
 9. **Validate** — a plan with confirmed-if, refuted-if, and decision-if-refuted for each risk.
 
-Deliverables come out in this order: summary → key findings → journey map → ranked pain point and opportunity log → validation plan → open questions.
+Deliverables come out in this order: summary → key findings → journey map → ranked pain point and opportunity log → (flows/states/criteria if building) → validation plan → open questions.
 
 ## Notes
 
-- The worked example is entirely fictional, including its numbers. It exists to show shape and restraint, not to be quoted.
+- The worked examples are entirely fictional, including their numbers. They exist to show shape and restraint, not to be quoted.
 - The skill never claims a design complies with a law or regulation.
 - Dark patterns are flagged, never recommended.
 
