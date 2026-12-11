@@ -11,7 +11,7 @@ Use this skill whenever the work is about how people move through an experience 
 
 1. **Start from the person, not the product.** Before talking about screens or features, define who the actor is, what triggered them, and what "done" means to them.
 2. **Never map only the happy path.** Cover first-time and returning use, empty states, slow responses, errors, interruptions, and users who give up or leave.
-3. **Separate evidence from assumptions.** Tag every claim with its source (see Step 2). Never present made-up quotes, statistics, or findings as research.
+3. **Separate evidence from assumptions.** Tag every claim with its source (Step 2). Never present made-up quotes, statistics, or findings as research.
 4. **Keep everything traceable.** Every pain point has a stage, a cause, and a source tag. Every opportunity names the pain points it fixes and the metric that would prove it worked.
 5. **Use structured output.** Present journeys as a table or a stage-by-stage breakdown covering Stage, User Actions, Touchpoints, Thoughts, Emotions, Pain Points, and UX/Technical Opportunities.
 6. **Bridge UX to implementation.** When the work will be built, turn the journey into flows, states, requirements, acceptance criteria, and analytics events.
@@ -19,7 +19,7 @@ Use this skill whenever the work is about how people move through an experience 
    - For a quick question, answer in prose with at most 5 risks, and skip the journey table.
    - For larger deliverables, put the 3–5 findings that would change a decision before the map, and use the map to support them.
    - Write "Nothing notable" in a lane instead of padding it. A few well-supported pain points beat a full grid of generic ones.
-   - Add blueprints, diagrams, or Gherkin only when the request needs them. Section 8 sets the depth for each type of request.
+   - Add blueprints, diagrams, or Gherkin only when the request needs them. Section 6 sets the depth for each type of request.
 8. **Protect sensitive data.** Journey documents get shared widely.
    - Use synthetic or composite personas. Never include a real person's name, contact details, or record IDs, or any quote that could identify someone.
    - Keep health, financial, legal, counseling, and children's details to the minimum a design decision needs. Paraphrase instead of pasting from tickets, transcripts, or records.
@@ -30,7 +30,7 @@ Use this skill whenever the work is about how people move through an experience 
 
 ### 1.1 Definition
 
-A **user journey** is the end-to-end story of how a specific actor interacts with a product, service, or ecosystem over time to reach a goal. Unlike a single screen interaction, it covers what happens before, during, and after direct product use. That includes offline activity, other tools, other people, and the gaps between sessions.
+A **user journey** is the end-to-end story of how a specific actor interacts with a product, service, or ecosystem over time to reach a goal. Unlike a single screen interaction, it covers what happens before, during, and after direct product use—including offline activity, other tools, other people, and the gaps between sessions.
 
 ### 1.2 Anatomy of a Journey
 
@@ -42,7 +42,7 @@ A **user journey** is the end-to-end story of how a specific actor interacts wit
 | Actions | What the user does, whether digital, physical, or social | Verb-first and observable, including actions outside the product |
 | Touchpoints & Channels | Where each interaction happens | Includes touchpoints outside the product: search, email, SMS, docs, support, hardware, paperwork, other people |
 | Thoughts & Questions | Inner monologue, doubts, information needs | First person. Short, de-identified research quotes are tagged `[Research]`; anything else is illustrative and tagged `[Assumption]` |
-| Emotional Curve | How the user feels at each stage | A score plus a reason (expectation vs. reality) |
+| Emotional Curve | How the user feels at each stage | A score (1–5) plus a reason (expectation vs. reality) |
 | Pain Points & Friction | Confusion, effort, waiting, errors, risk, unmet expectations | Symptom → cause → consequence, with a severity and a source tag |
 | Opportunities | Design, content, product, technical, or operational improvements | Concrete, testable, and linked to pain points |
 | Backstage *(optional)* | People, systems, data, and partners behind each step | Add when moving toward a service blueprint |
@@ -81,10 +81,10 @@ Pin these down before mapping:
 - Journey type: current or future state, micro or lifecycle
 - Success criteria for the user and for the business
 - Constraints: platform, legal or regulatory, technical, operational, time
-- Sensitivity: whether the journey touches health, money, legal matters, counseling, children, or other sensitive data. If it does, apply Core Rule 8 from the start.
+- Sensitivity: whether the journey touches health, money, legal matters, counseling, children, or other sensitive data (apply Core Rule 8 from the start)
 - Available evidence: research, analytics, support tickets, reviews, existing designs, the live product, or its code
 
-If a missing answer would really change the result, ask up to three targeted questions. Otherwise, go ahead and list your assumptions at the top.
+For full deliverables, if a missing answer would really change the result, ask up to three targeted questions; otherwise state your assumptions at the top and proceed. For quick gut checks, never stall on intake questions—state assumptions briefly and answer immediately.
 
 ### Step 2: Ground It in Evidence
 
@@ -94,8 +94,8 @@ If a missing answer would really change the result, ask up to three targeted que
   - `[Data]`: quantitative sources such as analytics, funnels, and logs
   - `[Product]`: seen directly in the live product or its code
   - `[Assumption]`: inferred, and needs checking
-- If there's no evidence, still produce the map, but tag claims `[Assumption]` and suggest how to test the riskiest ones (Step 9).
-- When sources contain personal data, pull out the patterns and leave the people out (Core Rule 8).
+- If there's no evidence, still produce the map, tag claims `[Assumption]`, and suggest how to test the riskiest ones (Step 9).
+- When sources contain personal data, extract patterns and leave people out (Core Rule 8).
 
 ### Step 3: Define the Stages
 
@@ -119,15 +119,19 @@ Fill in only what you can support. Write "Nothing notable" instead of padding (C
 
 - **Actions:** Observable verbs. Include workarounds, such as spreadsheets, screenshots, or asking a colleague.
 - **Touchpoints:** Name the channel and device. Flag channel switches (mobile → desktop, email → app, chat → phone) as risky handoffs, because context often gets lost there.
-- **Thoughts:** Write down the questions the experience must answer: "How long will this take?", "What happens if I cancel?", "Is this secure?", "What do I do next?" Unless they come from research, these are illustrative, not quotes. Tag them `[Assumption]`.
-- **Emotions:** Use the 1–5 scale in Section 4, with a one-line reason.
-- **Pain points:** Number them (P1, P2, …), write symptom → cause → consequence, and add a source tag. Example: "Price only appears at checkout → user can't compare plans → leaves to research elsewhere `[Data]`."
+- **Thoughts:** Write down the questions the experience must answer ("How long will this take?", "What happens if I cancel?", "Is this secure?", "What do I do next?"). Tag illustrative thoughts `[Assumption]`.
+- **Emotions:** Use the 1–5 scale in Section 3, with a one-line reason.
+- **Pain points:** Number them (P1, P2, …), write symptom → cause → consequence, and add a source tag. Example: `"Price only appears at checkout → user can't compare plans → leaves to research elsewhere [Data]."`
 - **Opportunities:** Number them (O1, O2, …), point to the pain points they fix, and make them concrete: a UI pattern, copy change, flow change, system change, or policy change.
-- **Handoffs (multi-actor journeys):** Number them (H1, H2, …). Note what gets passed along, who is waiting, and how the next person finds out. Handoffs often fail.
+- **Handoffs (multi-actor journeys):** Number them (H1, H2, …). Note what gets passed along, who is waiting, and how the next person finds out.
 
-### Step 5: Stress-Test Beyond the Happy Path
+### Step 5: Stress-Test Beyond the Happy Path & Check Accessibility
 
-Check each stage against the list in Section 3. At minimum, cover first-time and returning use, empty states, loading and slow responses, errors and recovery, interruption and resuming, and leaving or canceling.
+Read `references/checklists.md` when stress-testing a flow, checking accessibility, or auditing an existing product. At minimum, cover:
+
+- **Unhappy paths:** First-time vs. returning use, empty states, loading/slow responses, errors and recovery, interruption and resuming, permission denied, and leaving/canceling.
+- **Accessibility (WCAG 2.2 AA minimum):** Include at least one actor with an access need or situational limit, and check keyboard navigation, focus management, labels/errors, contrast, touch targets, reduced motion, reflow, and plain language at every stage.
+- **Existing experience audits:** Walk through from the real trigger using Nielsen's 10 usability heuristics, logging what works well alongside issues.
 
 ### Step 6: Identify the Moments That Matter
 
@@ -138,7 +142,7 @@ Check each stage against the list in Section 3. At minimum, cover first-time and
 
 ### Step 7: Prioritize
 
-Rate severity by impact, frequency, and persistence (whether it keeps bothering users after the first time). A rating of 3 or 4 needs a `[Research]`, `[Data]`, or `[Product]` source:
+Rate severity by impact, frequency, and persistence. A rating of 3 or 4 needs a `[Research]`, `[Data]`, or `[Product]` source:
 
 | Severity | Meaning | Minimum evidence |
 |---|---|---|
@@ -151,55 +155,38 @@ Rate severity by impact, frequency, and persistence (whether it keeps bothering 
 If an issue might be a 3 or 4 but has no evidence yet, keep it out of the ranked fix list. Put it at the top of the validation plan (Step 9) as "potential 4, unverified."
 
 Then:
-
-- Weigh reach (how many people it affects) and business impact alongside severity.
-- Rate each opportunity's impact against its effort. Group them into quick wins, big bets, small fixes, and deprioritized items.
+- Weigh reach and business impact alongside severity.
+- Rate each opportunity's impact against its effort (quick wins, big bets, small fixes, deprioritized).
 - Give each top opportunity a metric that would prove it worked.
-- Look for root causes. If a problem comes from policy, data quality, or slow systems, a UI fix only treats the symptom.
+- Look for root causes: if a problem comes from policy, data quality, or slow systems, a UI fix only treats the symptom. (For operations-heavy services, read `references/service-blueprint.md`.)
 
 ### Step 8: Bridge UX to Implementation
 
 When the journey will be built, turn each stage into specs a team can build from:
 
-- **Flows:** Screens or routes, decision points, and system responses, drawn as a Mermaid flowchart (see Section 8).
+- **Flows:** Screens or routes, decision points, and system responses, drawn as a Mermaid flowchart (Section 5).
 - **State coverage:** For every key screen or component: empty, loading, partial, success, error, offline, permission denied, disabled, and first use vs. returning.
 - **Requirements and acceptance criteria:** Given/When/Then scenarios for the main paths and their failure paths.
-- **Content:** Microcopy for buttons and calls to action, empty states, confirmations, and errors. Empty states explain what belongs there and offer the next action. Error messages say what happened, why, and how to fix it, and they keep what the user already entered.
-- **Feedback and speed:** Respond to input within about 0.1 s. Show a progress indicator for waits longer than about a second. For waits over about 10 s, show progress or a time estimate and let users do something else meanwhile.
-- **Systems and data:** APIs, data dependencies, background jobs, notifications, third-party services, speed targets, and where each failure shows up for the user.
-- **Instrumentation:** Analytics events for each stage (name, trigger, key properties) so drop-off and success can be measured. Never put personal or sensitive content in event names or properties.
-- **Accessibility:** Requirements for each step (see Section 5).
+- **Content:** Microcopy for buttons, CTAs, empty states (explain what belongs + next action), confirmations, and errors (what happened, why, how to fix, input preserved).
+- **Feedback and speed:** Respond to input within ~0.1 s; show a progress indicator for waits >1 s; for waits >10 s, show progress/ETA and let users do something else.
+- **Systems and data:** APIs, data dependencies, background jobs, notifications, third-party services, speed targets, and where each failure surfaces.
+- **Instrumentation:** Analytics events for each stage (name, trigger, key properties) with zero personal or sensitive data.
+- **Accessibility:** Requirements for each step (`references/checklists.md`).
 
-When working on an existing product or codebase, base the journey on what's really there. Look at the actual routes, screens, components, states, API calls, and copy before mapping. Point to specific screens or files, and flag where the current build differs from the intended journey. Never describe behavior that doesn't exist as if it does, and label proposals as proposals.
+When working on an existing product or codebase, inspect the actual routes, screens, components, states, API calls, and copy first. Point to specific screens or files, flag where the current build differs from the intended journey, and label proposals as proposals.
 
 ### Step 9: Validate and Iterate
 
-Match the testing to the risk: usability tests, first-click or tree tests for findability, funnel and cohort analysis, A/B tests for optimizations, and diary studies for long journeys. For qualitative usability tests, about 5 participants per distinct user group per round find most major issues. Metrics and A/B tests need much larger samples.
-
-Add a row for each risky assumption and each unverified potential 3 or 4. Set the criteria before the results come in:
+Match testing to risk: usability tests (~5 participants per distinct group per round), first-click/tree tests for findability, funnel/cohort analysis, A/B tests, and diary studies. Add a row for each risky assumption and unverified potential 3 or 4, setting criteria before results arrive:
 
 | Assumption or risk | Method | Who and how many | Confirmed if | Refuted if | Decision if refuted |
 |---|---|---|---|---|---|
 
 If the user needs a full research plan or analysis, treat that as a separate task rather than expanding the journey map.
 
-## 3. Unhappy-Path & Edge-Case Checklist
+## 3. Emotional Curve
 
-- **Entry and context:** Arrives partway through from a deep link, shared link, notification, or search; has wrong expectations from marketing; comes back after a long gap; switches devices.
-- **Data states:** Empty (first use, no results, cleared), one item, many items, too many (pagination, performance), stale or conflicting data, very long content, special characters, translations and right-to-left text.
-- **System states:** Slow responses, timeouts, partial failures, server errors, rate limits, offline or weak connection, sync conflicts, outdated app or client versions.
-- **Input and errors:** Validation errors, unexpected formats, duplicates, accidental or double submits, undo and redo, unsaved work.
-- **Interruption and resuming:** Closes the tab or app partway through, session expires, processes that take several days, waiting on someone else.
-- **Identity and access:** Signed out, wrong account, missing permissions, role changes, invitations, shared accounts, account recovery, failed verification or MFA.
-- **Money and commitment:** Declined payments, surprise costs, trial ending, plan limits, refunds, downgrades, cancellation.
-- **People and handoffs:** Pending approvals, support escalation, staff handoffs, several people editing at once, missed or ignored notifications.
-- **Trust, safety, and privacy:** Clear consent and data use; sensitive data exposed on screen, in lock-screen notification previews, or in logs and analytics; fraud; abuse; too many notifications.
-- **Leaving and coming back:** Abandonment, account deletion, data export, reactivation, win-back.
-- **Human variation:** Beginners and experts, stress or distraction, low literacy, non-native speakers, assistive technology, low-end devices, slow networks.
-
-## 4. Emotional Curve
-
-Use one scale throughout. It matches the 1–5 scores in Mermaid `journey` diagrams.
+Use one scale throughout (matching Mermaid `journey` diagrams):
 
 | Score | State |
 |---|---|
@@ -210,72 +197,36 @@ Use one scale throughout. It matches the 1–5 scores in Mermaid `journey` diagr
 | 1 | Blocked, angry, or about to give up |
 
 - Every score needs a reason based on expectation vs. reality.
-- Low points are where people are likely to drop off. Prioritize the ones the product causes. Some lows come from the problem that started the journey, such as a lost card or an illness. There, the product's job is to reassure and fix things quickly.
-- Lows in a row add up: each frustration lowers patience for the next one.
-- Don't aim for a flat, neutral curve. Remove avoidable lows, and build in a deliberate high point and a strong ending.
+- Prioritize product-caused lows; for problem-caused lows (e.g., lost card, illness), focus on reassuring and resolving quickly.
+- Lows in a row compound. Remove avoidable lows, and design a deliberate high point and a strong ending.
 
-## 5. Accessibility & Inclusion
+## 4. Metrics
 
-Build these into every stage instead of treating them as an afterthought. Use WCAG 2.2 AA as the minimum.
-
-- Include at least one actor with an access need (screen reader, keyboard only, low vision, motor, cognitive, or hearing) or a situational limit (one hand free, glare, noise, slow network).
-- At each step, check:
-  - Everything works by keyboard, with a visible focus indicator
-  - Focus moves sensibly when routes, dialogs, or errors change
-  - Controls have labels, and errors are tied to their fields
-  - Status changes that happen in the background are announced
-  - Contrast is sufficient, and color is never the only way meaning is shown
-  - Touch and click targets are large enough
-  - No unnecessary time limits
-  - Reduced-motion settings are respected
-  - Text can grow to 200%, and layouts reflow at 400% zoom
-  - Language is plain, and media has captions and transcripts
-- Avoid cultural assumptions in names, addresses, dates, currencies, gender fields, and imagery.
-
-## 6. Service Blueprint Extension
-
-Use a service blueprint when the experience depends on staff, systems, or partners, or when a problem's root cause is behind the scenes.
-
-| Layer | Contents |
-|---|---|
-| Evidence | What the user sees or receives: screens, emails, receipts, packaging |
-| User actions | What the user does at each step |
-| *— line of interaction —* | |
-| Frontstage | Interface responses and staff who deal with the user (agents, couriers, clinicians) |
-| *— line of visibility —* | |
-| Backstage | Staff and system work the user doesn't see: review queues, manual processing, fulfillment |
-| *— line of internal interaction —* | |
-| Support processes | Services, APIs, databases, jobs, third parties, policies |
-
-Mark failure points (F), wait points with target times or SLAs (W), handoffs, and who owns which data. Every backstage failure needs a defined state the user sees and a way to recover.
-
-## 7. Metrics
-
-Give each key stage at least one behavioral measure (what people do), plus an attitudinal one (what they report feeling) where possible. Record a baseline before changing anything, so improvements can be shown.
+Give each key stage at least one behavioral measure and, where possible, an attitudinal one (CSAT, CES, SUS, NPS). Record a baseline before changing anything.
 
 | Stage type | Example metrics |
 |---|---|
 | Discover / evaluate | Visit-to-signup conversion, bounce rate, time to find key information |
 | Onboard / setup | Completion rate, time to first value, drop-off per step |
-| Core use | Task success, time on task, error rate, feature adoption, how often people use it |
-| Support / recovery | Contact rate, time to resolution, self-service resolution rate, Customer Effort Score (CES) |
+| Core use | Task success, time on task, error rate, feature adoption, usage frequency |
+| Support / recovery | Contact rate, time to resolution, self-service resolution rate, CES |
 | Retention / exit | Cohort retention, churn reasons, reactivation rate |
 
-To organize metrics, use Google's HEART framework (Happiness, Engagement, Adoption, Retention, Task success) with Goals → Signals → Metrics. Attitudinal measures include CSAT, CES, SUS, and NPS.
+Use Google's HEART framework (Happiness, Engagement, Adoption, Retention, Task success) with Goals → Signals → Metrics.
 
-## 8. Output Standards
+## 5. Output Standards
 
-Before producing a full deliverable, read `references/worked-example.md`. Copy its shape and restraint, not its domain, length, or numbers.
+Before producing a full deliverable, read `references/worked-example.md` (for audits/current-state maps) or `references/feature-design-example.md` (for feature/module build specs). Copy their shape and restraint, not their domain, length, or numbers.
 
 ### Match Depth to the Request
 
 | Request | Deliver |
 |---|---|
 | Quick question or gut check | Prose: up to 5 journey risks, each with a fix. No table. |
-| Feature design | Key findings, journey map, key flows, state coverage, acceptance criteria |
+| Feature design | Key findings, journey map, key flows, state coverage, acceptance criteria, microcopy, analytics |
 | Experience audit | Key findings, current-state map, ranked issue log, validation plan |
 | Strategy or vision | Current vs. future state, opportunity roadmap, metrics |
-| Service heavy on operations or backend | Service blueprint |
+| Service heavy on operations or backend | Service blueprint (`references/service-blueprint.md`) |
 
 ### Full Deliverable Structure
 
@@ -285,12 +236,13 @@ In sensitive domains, start with a distribution label (Core Rule 8).
 2. **Key findings:** The 3–5 that would change a decision, each with a severity and source
 3. **Journey map:** A table, with an optional emotional-curve diagram and extra detail for stages that need it
 4. **Pain point and opportunity log:** Ranked, with IDs
-5. **Flows, states, and acceptance criteria:** Only if it will be built
+5. **Flows, states, acceptance criteria, and instrumentation:** Only if it will be built
 6. **Metrics and validation plan:** Validation in the Step 9 format
 7. **Open questions**
 
-### Actor Card
+### Templates
 
+**Actor Card:**
 ```markdown
 **Actor:** [Role or synthetic persona name] — [one-line context]
 **Job story:** When [situation], I want to [motivation], so I can [outcome].
@@ -301,37 +253,39 @@ In sensitive domains, start with a distribution label (Core Rule 8).
 **Boundaries:** Starts at [...] · Ends at [...]
 ```
 
-### Journey Map
+**Journey Map** (keep cells short; add `Actor` and `Handoffs` columns for multi-actor journeys):
 
 | Stage | User Actions | Touchpoints | Thoughts & Questions | Emotion (1–5) | Pain Points | Opportunities |
 |---|---|---|---|---|---|---|
-| 1. [Stage] | [Verb-first actions] | [Channel / device] | "[First-person thought]" [tag] | 3: [reason] | P1: [symptom → cause → consequence] [tag] | O1 (→ P1): [concrete change] |
-| 4. Checkout *(example)* | Enters shipping and payment details | Mobile web | "Why do I need an account just to pay?" `[Assumption]` | 2: forced sign-up was unexpected | P4: Required account creation → extra steps on a small screen → abandoned carts `[Data]` | O4 (→ P4): Guest checkout, with an option to create an account after purchase |
+| 1. [Stage] | [Verb-first actions] | [Channel / device] | "[First-person thought]" `[tag]` | 3: [reason] | P1: [symptom → cause → consequence] `[tag]` | O1 (→ P1): [concrete change] |
 
-Keep cells short. If a pain point log follows, the map can list IDs only. If a stage needs more depth, add a breakdown for it below the table. For multi-actor journeys, add an Actor column and a Handoffs column.
-
-### Current vs. Future State
+**Current vs. Future State:**
 
 | Stage | Current state (P#) | Future state (O#) | Expected metric change |
 |---|---|---|---|
 
-### Emotional Curve
+**Pain Point & Opportunity Log:**
 
+| ID | Stage | Pain point (symptom → cause → consequence) | Severity (0–4) | Source | Opportunity | Impact | Effort | Success metric |
+|---|---|---|---|---|---|---|---|---|
+
+**Analytics Instrumentation:**
+
+| Event name | Trigger | Key properties (no PII) |
+|---|---|---|
+
+**Emotional Curve (Mermaid):**
 ```mermaid
 journey
   title First-time booking
   section Discover
     Search for a provider: 3: User
     Compare options: 2: User
-  section Book
-    Choose a time slot: 4: User
-    Pay deposit: 2: User
   section Confirm
     Receive confirmation and reminder: 5: User
 ```
 
-### User Flow
-
+**User Flow (Mermaid):**
 ```mermaid
 flowchart TD
   A[Entry: link, notification, or search] --> B{Signed in?}
@@ -347,18 +301,7 @@ flowchart TD
   I --> E
 ```
 
-### Pain Point & Opportunity Log
-
-| ID | Stage | Pain point (symptom → cause → consequence) | Severity (0–4) | Source | Opportunity | Impact | Effort | Success metric |
-|---|---|---|---|---|---|---|---|---|
-
-### Service Blueprint
-
-| Stage | Evidence | User actions | Frontstage | Backstage | Support processes | Failure / wait points |
-|---|---|---|---|---|---|---|
-
-### Acceptance Criteria
-
+**Acceptance Criteria (Gherkin):**
 ```gherkin
 Given I am a first-time user with no saved items
 When I open the dashboard
@@ -366,14 +309,7 @@ Then I see an empty state explaining what items are for
 And a primary action to create my first item
 ```
 
-## 9. Reviewing an Existing Experience
-
-- Walk through the journey as the persona, step by step. Start from the real trigger (an email, an ad, a search), not the home screen.
-- Log each issue with its stage or screen, what happens, why it matters (the heuristic it breaks and the consequence), severity (0–4, as in Step 7), source tag, and a recommendation.
-- Use Nielsen's 10 usability heuristics as a lens: visibility of system status; match between the system and the real world; user control and freedom; consistency and standards; error prevention; recognition rather than recall; flexibility and efficiency of use; aesthetic and minimalist design; helping users recognize, diagnose, and recover from errors; and help and documentation.
-- Note what works well too, so it survives any redesign.
-
-## 10. Anti-Patterns
+## 6. Anti-Patterns
 
 - Maps that only show the happy path
 - Stages that copy the org chart, navigation, or funnel instead of following the user's goal
@@ -384,23 +320,23 @@ And a primary action to create my first item
 - Vague recommendations, such as "improve the UX" or "make it intuitive"
 - Treating assumptions as findings, making up quotes or statistics, or rating a severity 3 or 4 on a hunch
 - Copying identifying details from tickets, transcripts, or records into the document
-- Dark patterns: forced continuity, confirmshaming, hidden costs, flows that are hard to cancel, pre-checked consent boxes. Never recommend them, and flag any you find.
+- Dark patterns: forced continuity, confirmshaming, hidden costs, flows that are hard to cancel, pre-checked consent boxes (flag any you find; never recommend them)
 - Ending with a map but no prioritized next steps
 
-## 11. Quality Checklist
+## 7. Quality Checklist
 
 Before delivering, confirm:
 
-- [ ] The actor, scenario, trigger, goal, and start and end points are explicit.
-- [ ] The key findings come before the map, and each would change a decision.
+- [ ] Actor, scenario, trigger, goal, and start/end points are explicit.
+- [ ] Key findings come before the map, and each would change a decision.
 - [ ] Stages follow the user and include what happens before and after product use.
-- [ ] Each stage shows what matters for the decision. Lanes with nothing notable say so instead of being padded.
+- [ ] Lanes with nothing notable say so instead of being padded.
 - [ ] Unhappy paths are covered: empty, loading, error, interruption, and exit.
 - [ ] Channel switches and handoffs between people are identified.
 - [ ] Accessibility is considered at every stage.
 - [ ] Every claim has a source tag, and every invented thought is tagged `[Assumption]`.
-- [ ] Every severity 3 or 4 has evidence. Unverified ones are in the validation plan instead.
+- [ ] Every severity 3 or 4 has evidence; unverified ones are in the validation plan.
 - [ ] Opportunities link back to pain points, are prioritized, and have success metrics.
-- [ ] If it will be built: flows, states, acceptance criteria, and analytics events are included.
+- [ ] If it will be built: flows, states, acceptance criteria, and PII-free analytics events are included.
 - [ ] Nothing in the document could identify a real person.
 - [ ] Open questions and validation steps are listed.
