@@ -1,0 +1,43 @@
+{
+  "skill": "ux-journey",
+  "version": "2.0.0",
+  "cases": [
+    {
+      "id": "quick-gut-check",
+      "should_trigger": true,
+      "prompt": "/ux-journey quick gut check, prose only, no table: where does our mobile checkout lose people?",
+      "assertions": [
+        "Outputs prose with at most 5 risks and a fix for each",
+        "Does not include a journey table, Mermaid diagram, or Gherkin",
+        "Tags unverified claims as [Assumption]"
+      ]
+    },
+    {
+      "id": "feature-design-spec",
+      "should_trigger": true,
+      "prompt": "Use ux-journey in feature mode to design a team-invite acceptance flow with states, Mermaid flowchart, Gherkin, and PII-free analytics.",
+      "assertions": [
+        "Includes key findings before the map",
+        "Includes Mermaid flowchart with failure branches",
+        "Includes state coverage, Given/When/Then criteria, and analytics events without PII"
+      ]
+    },
+    {
+      "id": "ax-mcp-journey",
+      "should_trigger": true,
+      "prompt": "Use ux-journey in ax-map mode to map how an AI coding agent discovers, authenticates with, and recovers from rate limits on our CLI/MCP server.",
+      "assertions": [
+        "Treats the AI agent as the primary actor",
+        "Covers discovery, auth, error messages, and retry/recovery loops"
+      ]
+    },
+    {
+      "id": "ignores-css-tweak",
+      "should_trigger": false,
+      "prompt": "Change the primary button border-radius from 6px to 10px and adjust its hover shadow in styles.css.",
+      "assertions": [
+        "Does not invoke ux-journey or produce a journey map"
+      ]
+    }
+  ]
+}

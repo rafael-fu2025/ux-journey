@@ -1,6 +1,6 @@
 # ux-journey
 
-A skill for AI coding agents that maps, designs, and reviews end-to-end user journeys — user journeys, user flows, and service blueprints — for any product or service.
+A skill for AI coding agents that maps, designs, and reviews end-to-end user journeys — user journeys, user flows, service blueprints, and agent-experience (AX) maps — for any product or service.
 
 It covers web, mobile, desktop, API and developer tools, physical, and omnichannel experiences. Use it when planning features or onboarding, critiquing a multi-step flow, diagnosing friction or drop-off, comparing current-state and future-state experiences, or turning UX findings into screens, states, acceptance criteria, and metrics.
 
@@ -19,74 +19,72 @@ AI-generated journey work usually fails in the same three ways: it maps only the
 
 ## Install
 
-Copy the folder into your agent's skills directory:
+Copy or clone the folder into your agent's skills directory (keep `SKILL.md` at the root with `references/`, `assets/`, and `scripts/` beside it):
 
 | Agent | Path |
 |---|---|
-| ZCode | `~/.zcode/skills/ux-journey/` |
+| Claude Code | `~/.claude/skills/ux-journey/` (or `.claude/skills/ux-journey/` per project) |
+| Codex CLI | `~/.codex/skills/ux-journey/` (or `.agents/skills/ux-journey/` per project) |
 | Gemini CLI | `~/.gemini/config/skills/ux-journey/` |
-
-Or clone it directly:
+| Cursor / OpenCode / Copilot | `.agents/skills/ux-journey/` (or `.opencode/skills/ux-journey/`) |
+| ZCode | `~/.zcode/skills/ux-journey/` |
 
 ```sh
-git clone https://github.com/rafael-fu2025/ux-journey.git ~/.zcode/skills/ux-journey
+git clone https://github.com/rafael-fu2025/ux-journey.git ~/.claude/skills/ux-journey
 ```
 
-Restart or reload the agent so it picks up the skill. Keep the folder shape intact — `SKILL.md` at the root, `references/` beside it.
+Restart or reload the agent so it picks up the skill.
 
 ## Use
 
-Invoke it by name, or just describe the task in words:
+Invoke it by name (optionally passing a mode: `gut-check`, `audit`, `feature`, `blueprint`, or `ax-map`), or describe the task in plain language:
 
 ```text
-/ux-journey map the first-time onboarding for our iOS app
+/ux-journey audit the first-time onboarding for our iOS app
 ```
 
 ```text
-/ux-journey quick gut check: where does our checkout lose people on mobile?
+/ux-journey gut-check where does our checkout lose people on mobile?
 ```
 
-A quick question gets prose — up to five risks, each with a fix, and no table. A feature design gets the full treatment. See [examples/prompts.md](examples/prompts.md) for prompt templates.
+```text
+/ux-journey feature design the team-invite flow and render an interactive HTML map
+```
+
+See [examples/prompts.md](examples/prompts.md) for prompt templates.
 
 ## What's in the box
 
 ```text
 ux-journey/
 ├── SKILL.md                            the core skill instructions
+├── .agents/plugins/marketplace.json    plugin manifest for agent marketplaces
+├── assets/
+│   └── journey-template.html           self-contained interactive HTML journey template
+├── scripts/
+│   ├── build_html.py                   validates journey JSON and renders HTML
+│   └── validate_skill.py               validates SKILL.md frontmatter, links, and manifests
 ├── references/
 │   ├── checklists.md                   unhappy-path, WCAG 2.2 AA, and heuristic review checklists
 │   ├── service-blueprint.md            below-the-line layers, failure/wait points, and template
 │   ├── worked-example.md               complete fictional audit deliverable
 │   └── feature-design-example.md       compact fictional feature-design spec
-└── examples/
-    └── prompts.md                      prompt templates
+├── examples/
+│   └── prompts.md                      prompt templates
+├── evals/
+│   └── evals.json                      positive and negative trigger eval cases
+└── tests/
+    └── test_build_html.py              unit tests for JSON validation, HTML rendering, and skill checks
 ```
 
-`SKILL.md` is organised as:
+## Validation & Tests
 
-| Section | Contents |
-|---|---|
-| Core Rules | The eight rules everything else follows from |
-| 1. Knowledge base | Anatomy of a journey, artifact distinctions, journey types |
-| 2. Execution workflow | Nine steps, from framing scope to validation |
-| 3. Emotional curve | The 1–5 scale and how to use it |
-| 4. Metrics | Behavioural and attitudinal measures, HEART |
-| 5. Output standards | Depth by request type, deliverable structure, templates |
-| 6–7 | Anti-patterns and pre-delivery quality checklist |
+Run the skill validator and unit tests locally (Python 3.8+ standard library only, no external dependencies):
 
-## How a run works
-
-1. **Frame the scope** — actor, trigger, goal, boundaries, constraints, sensitivity, available evidence.
-2. **Ground it in evidence** — tag every claim; say what's missing instead of inventing it.
-3. **Define the stages** — 4–8, named from the user's point of view, not the org chart or the funnel.
-4. **Fill the lanes** — actions, touchpoints, thoughts, emotion, pain points, opportunities.
-5. **Stress-test** — walk the unhappy-path and accessibility checklists (`references/checklists.md`).
-6. **Find the moments that matter** — first value, first failure, peak-end, trust, intentional friction.
-7. **Prioritize** — severity with evidence, impact against effort, one metric per opportunity.
-8. **Bridge to implementation** — flows, state coverage, acceptance criteria, microcopy, instrumentation.
-9. **Validate** — a plan with confirmed-if, refuted-if, and decision-if-refuted for each risk.
-
-Deliverables come out in this order: summary → key findings → journey map → ranked pain point and opportunity log → (flows/states/criteria if building) → validation plan → open questions.
+```sh
+python3 scripts/validate_skill.py
+python3 -m unittest discover -s tests -v
+```
 
 ## Notes
 
